@@ -21,9 +21,19 @@ const { NotImplementedError } = require('../lib/errors');
  *   }
  * }
  */
-function removeKFromList(/* l, k */) {
-  // Remove line below and write your code here
-  throw new NotImplementedError('Not implemented');
+function removeKFromList(l, k) {
+  let res = {value: null, next: l};
+  let currentNode = res.next;
+  let prev = res;
+  while (currentNode) {
+    if (currentNode.value === k) {
+      prev.next = currentNode.next;
+    } else {
+      prev = currentNode;
+    }
+    currentNode = currentNode.next;
+  }
+  return res.next;
 }
 
 module.exports = {
